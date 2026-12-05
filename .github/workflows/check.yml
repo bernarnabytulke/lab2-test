@@ -1,0 +1,41 @@
+name: check
+
+on: [push, workflow_dispatch]
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dart-lang/setup-dart@v1
+      - name: version
+        run: dart --version
+      - run: dart pub get
+      - name: dart analyze
+        run: dart analyze
+      - name: dart fix --dry-run
+        run: dart fix --dry-run
+      - name: dart format (що змінилося)
+        run: |
+          dart format .
+          git diff
+      - name: run program
+        run: dart run bin/lab2.dart
+      - name: experiment - no hashCode
+        run: dart run experiments/no_hash.dart
+      - name: experiment - primary constructor
+        run: dart run experiments/primary_vs_classic.dart
+      - name: experiment - 4th subtype breaks exhaustive switch
+        run: |
+          cp -r . /tmp/exp
+          cd /tmp/exp
+          cat >> lib/status.dart << 'EOT'
+
+          final class Critical extends ReadingStatus {
+            const Critical();
+
+            @override
+            String describe() => 'Критично';
+          }
+          EOT
+          dart analyze lib || true
