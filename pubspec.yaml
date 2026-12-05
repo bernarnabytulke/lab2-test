@@ -1,0 +1,10 @@
+name: lab2
+description: Лабораторна робота 2. Об'єктно-орієнтована модель показань лічильників.
+version: 1.0.0
+publish_to: none
+
+environment:
+  sdk: ^3.13.0
+
+dev_dependencies:
+  lints: ^6.0.0
