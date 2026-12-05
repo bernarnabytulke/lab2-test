@@ -1,6 +1,6 @@
 import 'reading.dart';
 
-/// Метод розширення на Iterable<Reading>.
+/// Метод розширення на колекції показань (Iterable of Reading).
 extension ReadingStats on Iterable<Reading> {
   /// Загальна вартість (fold).
   double get totalCost => fold(0.0, (sum, r) => sum + r.cost);
